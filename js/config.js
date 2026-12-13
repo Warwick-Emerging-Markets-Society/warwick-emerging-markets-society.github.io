@@ -38,16 +38,17 @@ const DISCLOSURE = {
 };
 
 /* ---------- 3. Database connection (Firebase) ----------
-   Paste the settings from your Firebase project here (README, step 2).
-   Until you do, the site runs in DEMO MODE: you can sign in with any email
-   and password to try the admin tools, but anything you add is saved only
-   in your own browser and nobody else can see it.
+   Connected to the society's Firebase project (wems-website-5a849).
+   These values are meant to be public; the security rules in
+   firestore.rules are what protect the data. If they're ever emptied,
+   the site falls back to DEMO MODE, where reports are saved only in
+   your own browser.
    ------------------------------------------------------------------------- */
 const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
+  apiKey: "AIzaSyBnLFB7Ot4U0Aj8ACwhQa64xqPsA9pJFBg",
+  authDomain: "wems-website-5a849.firebaseapp.com",
+  projectId: "wems-website-5a849",
+  storageBucket: "wems-website-5a849.firebasestorage.app",
+  messagingSenderId: "221536013795",
+  appId: "1:221536013795:web:49ce29d09457cd610fa4d6",
 };
