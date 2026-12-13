@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us · Warwick Emerging Markets Society</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+
+  <header id="site-header"></header>
+
+  <main>
+    <div class="wrap page-head">
+      <p class="eyebrow">Contact us</p>
+      <h1 class="page-title">Get in touch</h1>
+      <p class="page-lede">Questions about the society, our events or our reports? Email the committee and we'll get back to you.</p>
+    </div>
+
+    <div class="wrap contact-wrap">
+      <section class="contact-card" aria-labelledby="email-label">
+        <h2 class="section-label" id="email-label">Email</h2>
+        <!-- The email address comes from js/config.js (the email: line) -->
+        <div class="contact-row" id="contact-email">
+          <p class="contact-missing">Add the society's email address to <code>js/config.js</code> and it will appear here.</p>
+        </div>
+      </section>
+
+      <section class="contact-card" id="contact-other" aria-labelledby="social-label" hidden>
+        <h2 class="section-label" id="social-label">Follow us</h2>
+        <ul class="contact-links"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

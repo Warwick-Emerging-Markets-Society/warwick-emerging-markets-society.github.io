@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Copy everything in this file into Firebase:
+// Databases & Storage → Firestore → Rules → paste → Publish.
+//
+// Anyone can read published reports. Only people listed in the "admins"
+// collection can add, edit or delete reports, or add other admins.
+// Anyone can add 1 to a report's view counters; only admins can see them.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // True when this write raises the given counter by exactly 1
+    function addsOne(field) {
+      return request.resource.data.get(field, 0) == resource.data.get(field, 0) + 1;
+    }
+
+    match /reports/{reportId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && request.resource.data.title is string;
+      allow delete: if isAdmin();
+    }
+
+    match /reportImages/{reportId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Readership: page views and PDF opens for each report
+    match /reportStats/{reportId} {
+      allow read: if isAdmin();
+      allow create: if exists(/databases/$(database)/documents/reports/$(reportId))
+        && request.resource.data.keys().hasOnly(['views', 'pdfOpens'])
+        && request.resource.data.size() == 1
+        && (request.resource.data.get('views', 0) == 1
+            || request.resource.data.get('pdfOpens', 0) == 1);
+      allow update: if request.resource.data.keys().hasOnly(['views', 'pdfOpens'])
+        && request.resource.data.diff(resource.data).affectedKeys().size() == 1
+        && (addsOne('views') || addsOne('pdfOpens'));
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if isAdmin();
+    }
+  }
+}
