@@ -15,9 +15,9 @@ const SITE = {
 
   // Contact details shown on the Contact us page.
   // Leave any of these as "" to hide it.
-  email: "",          // e.g. "emergingmarkets@example.com"
-  instagram: "",      // full link, e.g. "https://www.instagram.com/yourhandle"
-  linkedin: "",       // full link
+  email: "warwickemergingmarkets@gmail.com",
+  instagram: "https://www.instagram.com/warwickemergingmarkets/",
+  linkedin: "https://www.linkedin.com/company/warwick-emerging-markets-forum/",
 
   // How many reports to show on each page of the Reports list.
   reportsPerPage: 8,
